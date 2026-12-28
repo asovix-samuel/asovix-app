@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { trackCta, trackBeginCheckout, track } from '../lib/analytics';
+import { metaInitiateCheckout, metaViewContent } from '../lib/metaPixel';
 import { OFFERS } from '../lib/offers';
 import { Seo } from '../lib/seo';
 
@@ -31,6 +32,7 @@ export default function Graduates() {
       const s = (p.get('src') || p.get('utm_content') || p.get('utm_source') || '').replace(/[^a-z0-9_]/gi, '').slice(0, 24);
       setSrc(s);
       track('graduates_view', { src: s || 'direct' });
+      metaViewContent('graduates', ['grad_cv', 'grad_package']);
     } catch (e) { /* analytics must never break the page */ }
   }, []);
 
@@ -48,6 +50,7 @@ export default function Graduates() {
       const json = await r.json();
       if (json.url) {
         trackBeginCheckout(productId, offer.name, offer.price);
+        await metaInitiateCheckout(productId, offer.price);
         window.location.href = json.url;
       } else { setBuying(''); setErr('Checkout is not available right now. Please email info@asovix.com and we will sort it straight away.'); }
     } catch (e) { setBuying(''); setErr('Checkout is not available right now. Please email info@asovix.com and we will sort it straight away.'); }

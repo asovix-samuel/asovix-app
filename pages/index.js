@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { track, trackCta, trackBeginCheckout, trackDiagnosisClick, trackPricingViewed } from '../lib/analytics';
+import { metaInitiateCheckout, metaLead, metaViewContent } from '../lib/metaPixel';
 import { V } from '../lib/diagnosis';
 import { OFFERS } from '../lib/offers';
 import { Seo, organizationLd, websiteLd, serviceLd, MEDIA } from '../lib/seo';
@@ -301,7 +302,7 @@ export default function Home() {
     if (!pricing || typeof IntersectionObserver === 'undefined') return;
     let fired = false;
     const obs = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting && !fired) { fired = true; trackPricingViewed('homepage'); }
+      if (e.isIntersecting && !fired) { fired = true; trackPricingViewed('homepage'); metaViewContent('homepage_pricing'); }
     }, { threshold: 0.25 });
     obs.observe(pricing);
     return () => obs.disconnect();
@@ -318,7 +319,10 @@ export default function Home() {
         body: JSON.stringify({ email: email.trim(), website, startedAt: formStartedAt }),
       });
       setSubState(r.ok ? 'done' : 'error');
-      if (r.ok) track('generate_lead', { lead_type: 'free_checklist', method: 'homepage_form' });
+      if (r.ok) {
+        track('generate_lead', { lead_type: 'free_checklist', method: 'homepage_form' });
+        metaLead('free_guide');
+      }
     } catch { setSubState('error'); }
   }
 
@@ -335,6 +339,7 @@ export default function Home() {
       const json = await r.json();
       if (json.url) {
         trackBeginCheckout(productId, offer ? offer.name : productId, offer ? offer.price : 0);
+        await metaInitiateCheckout(productId, offer ? offer.price : 0);
         window.location.href = json.url;
       } else setBuying('');
     } catch { setBuying(''); }

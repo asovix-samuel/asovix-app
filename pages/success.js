@@ -1,19 +1,51 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/router';
 import { Seo } from '../lib/seo';
 import { trackPurchase } from '../lib/analytics';
+import { metaPurchase } from '../lib/metaPixel';
+
+// The order reference in this address opens the buyer's private intake page, so it is taken
+// out of the address bar before Meta is told anything. It is kept for this tab so a refresh works.
+const ORDER_KEY = 'asovix_order_return';
+function readOrder() {
+  const params = new URLSearchParams(window.location.search);
+  // Stripe returns ?session_id=cs_...; PayPal returns ?token=<order id>&PayerID=...
+  const found = { session_id: params.get('session_id') || '', token: params.get('token') || '' };
+  try {
+    if (!found.session_id && !found.token) return JSON.parse(window.sessionStorage.getItem(ORDER_KEY)) || found;
+    window.sessionStorage.setItem(ORDER_KEY, JSON.stringify(found));
+  } catch (e) { /* storage blocked */ }
+  return found;
+}
+function cleanAddress() {
+  try {
+    // Storage blocked: the address stays, and lib/metaPixel then sends nothing.
+    if (!window.location.search || !window.sessionStorage.getItem(ORDER_KEY)) return;
+    window.history.replaceState({ ...window.history.state, url: '/success', as: '/success' }, '', '/success');
+  } catch (e) { /* same */ }
+}
 
 export default function Success() {
   // generating | sent | already | failed
   const [state, setState] = useState('generating');
+  const [orderRef, setOrderRef] = useState('');
+  const [paidOrder, setPaidOrder] = useState(null);
+  const { isReady } = useRouter();
+
+  // Next.js rewrites the address once while starting up, so clean it only after that.
+  useEffect(() => {
+    if (!isReady) return;
+    cleanAddress();
+    if (paidOrder) metaPurchase(paidOrder); // repeats are refused in lib/metaPixel
+  }, [isReady, paidOrder]);
 
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    // Stripe returns ?session_id=cs_...; PayPal returns ?token=<order id>&PayerID=...
-    const paypalOrder = params.get('token');
-    const sessionId = params.get('session_id') || paypalOrder;
+    const { session_id: stripeSession, token: paypalOrder } = readOrder();
+    const sessionId = stripeSession || paypalOrder;
     if (!sessionId) { setState('failed'); return; }
-    const body = params.get('session_id') ? { session_id: sessionId } : { order_id: paypalOrder };
+    setOrderRef(sessionId);
+    const body = stripeSession ? { session_id: sessionId } : { order_id: paypalOrder };
 
     let cancelled = false;
     (async () => {
@@ -25,6 +57,8 @@ export default function Success() {
         });
         const json = await r.json().catch(() => ({}));
         if (cancelled) return;
+        // Paid is paid, even if our confirmation email failed.
+        if (r.ok && json.order) setPaidOrder(json.order);
         if (r.ok && (json.status === 'done' || json.status === 'already' || json.status === 'manual')) {
           setState(json.status === 'manual' ? 'manual' : json.status === 'already' ? 'already' : 'sent');
           // GA4 purchase: only on first fulfilment (not repeat visits), with
@@ -102,7 +136,7 @@ export default function Success() {
             </p>
             {process.env.NEXT_PUBLIC_INTAKE_ENABLED === '1' && (
             <a
-              href={`/intake?session_id=${encodeURIComponent(new URLSearchParams(typeof window !== 'undefined' ? window.location.search : '').get('session_id') || new URLSearchParams(typeof window !== 'undefined' ? window.location.search : '').get('token') || '')}`}
+              href={`/intake?session_id=${encodeURIComponent(orderRef)}`}
               style={{ display: 'inline-block', marginBottom: 22, background: '#3B7DF0', color: '#fff', borderRadius: 12, padding: '14px 26px', fontWeight: 600, textDecoration: 'none' }}
             >
               Tell Asovix about you →

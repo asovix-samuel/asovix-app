@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "test": "node --test --test-timeout=90000 \"tests/delivery/*.test.js\"",
+    "test": "node --test --test-timeout=90000 \"tests/delivery/*.test.js\" \"tests/tracking/*.test.js\"",
     "delivery:set-password": "node scripts/delivery-set-password.mjs",
     "delivery:copy-secret": "node scripts/delivery-copy-secret.mjs",
     "delivery:configure": "node scripts/delivery-configure.mjs"

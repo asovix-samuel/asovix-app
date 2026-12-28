@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { CookieSettingsLink } from '../components/CookieConsent';
 import { Seo } from '../lib/seo';
 
 export default function Privacy() {
@@ -24,7 +25,7 @@ export default function Privacy() {
       <div className="lw">
         <Link href="/" className="back">← Back to Asovix</Link>
         <h1>Privacy Policy</h1>
-        <div className="upd">Last updated: September 2026</div>
+        <div className="upd">Last updated: December 2026</div>
 
         <h2>1. Who we are</h2>
         <p>Asovix ("we", "us") is a career positioning service operated by Samuel Adu, based in Cork, Ireland. We are the data controller for personal data processed through asovix.com. Contact: <a href="mailto:info@asovix.com">info@asovix.com</a>.</p>
@@ -43,6 +44,7 @@ export default function Privacy() {
           <li><strong>Stripe</strong> (payments) — receives your payment details and order information, including the career brief and CV text needed to fulfil your order. See Stripe's privacy policy.</li>
           <li><strong>Anthropic</strong> (document generation) — receives your CV text and brief to generate your tailored documents. Data submitted via this service is not used to train models.</li>
           <li><strong>Vercel</strong> (website hosting) and <strong>Namecheap Private Email</strong> (email delivery, and storage of career positioning check submissions, including any CV file you upload).</li>
+          <li><strong>Google</strong> (Analytics) and <strong>Meta Platforms Ireland</strong> (advertising measurement) — see section 6. Meta is also responsible, jointly with us, for the data its pixel collects, and uses it under its own <a href="https://www.facebook.com/privacy/policy/">privacy policy</a>.</li>
         </ul>
         <p>Some providers process data outside the EEA under EU-approved safeguards (Standard Contractual Clauses / adequacy decisions).</p>
 
@@ -53,7 +55,9 @@ export default function Privacy() {
         <p>You have the right to access, rectify, erase, restrict or object to processing of your personal data, the right to data portability, and the right to withdraw consent. To exercise any right, email <a href="mailto:info@asovix.com">info@asovix.com</a>. You may also lodge a complaint with the Irish Data Protection Commission (dataprotection.ie).</p>
 
         <h2>6. Cookies</h2>
-        <p>We use Google Analytics 4 to understand how visitors find and use asovix.com (pages visited, traffic source, approximate location, device type). Analytics cookies are set only if you accept them via the consent banner shown on your first visit; if you decline, no analytics cookies are placed. We do not send names, email addresses or phone numbers to Google Analytics. You can change your choice at any time by clearing this site's data in your browser. Strictly necessary technical storage may also be used by our hosting and payment providers to deliver the service.</p>
+        <p>We use Google Analytics 4 to understand how visitors find and use asovix.com (pages visited, traffic source, approximate location, device type). Analytics cookies are set only if you accept them via the consent banner shown on your first visit; if you decline, no analytics cookies are placed. We do not send names, email addresses or phone numbers to Google Analytics. Strictly necessary technical storage may also be used by our hosting and payment providers to deliver the service.</p>
+        <p>If you accept marketing cookies, and only then, we also use the Meta Pixel to measure and improve our Facebook and Instagram ads. It places cookies (_fbp and, if you came from an ad, _fbc) and tells Meta which of our public pages you viewed, whether you sent an enquiry or started checkout, and the service and amount if you buy, together with technical details such as your IP address and browser. We never send Meta your name, email address, CV, documents or answers, and the pixel does not run on our private client pages. Legal basis: consent.</p>
+        <p>We ask again after about six months. You can change or withdraw your choice at any time: <CookieSettingsLink style={{ padding: 0 }} /></p>
 
         <h2>7. Changes</h2>
         <p>We will update this page if our practices change, and revise the date above.</p>

@@ -1,5 +1,6 @@
 import Stripe from 'stripe';
 import { fulfillOrder } from '../../lib/fulfill';
+import { purchaseFacts } from '../../lib/purchaseFacts';
 import { PAYPAL_ORDER_ID, captureOrder, toSession } from '../../lib/paypal';
 
 // Called by the success page right after Stripe redirects back.
@@ -20,7 +21,7 @@ export default async function handler(req, res) {
       const status = alreadyCaptured ? 'already' : await fulfillOrder(null, session);
       return res.status(200).json({
         status,
-        order: { product: session.metadata.product, product_name: session.metadata.product, value: session.amount_total / 100, currency: session.currency.toUpperCase() },
+        order: { product: session.metadata.product, product_name: session.metadata.product, value: session.amount_total / 100, currency: session.currency.toUpperCase(), ...purchaseFacts(session, status) },
         orderId: order_id,
       });
     } catch (err) {
@@ -59,6 +60,7 @@ export default async function handler(req, res) {
         product_name: PRODUCT_NAMES[productKey] || productKey,
         value: (session.amount_total || 0) / 100,
         currency: (session.currency || 'eur').toUpperCase(),
+        ...purchaseFacts(session, status),
       },
     });
   } catch (err) {
