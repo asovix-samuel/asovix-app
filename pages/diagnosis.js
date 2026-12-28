@@ -507,7 +507,7 @@ export default function Diagnosis() {
 
               <div className="rstepslab">{nextStep && nextStep.tier === 'high' ? 'If you go ahead' : 'How it works'}</div>
               <ol className="rsteps">
-                <li>You pay once, securely, through Stripe.</li>
+                <li>You pay once, securely, through PayPal.</li>
                 <li>{cvOnFile ? 'We already have your CV — nothing to send again.' : 'You reply to the confirmation email with your CV and target role.'}</li>
                 <li>{afterPay}</li>
               </ol>

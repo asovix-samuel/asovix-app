@@ -4,6 +4,7 @@ import Script from 'next/script';
 import Head from 'next/head';
 import CookieConsent, { CookieSettingsLink } from '../components/CookieConsent';
 import { GA_ID } from '../lib/analytics';
+import { isPrivatePage } from '../lib/privatePages';
 import { metaPageLeft, metaPageView, watchMarketingConsent } from '../lib/metaPixel';
 
 // ── GA4 + Google Consent Mode v2 ──
@@ -21,7 +22,7 @@ export default function App({ Component, pageProps }) {
   useEffect(() => {
     const onRouteChange = (url) => {
       if (typeof window.gtag === 'function') {
-        window.gtag('event', 'page_view', { page_path: url });
+        window.gtag('event', 'page_view', { page_path: url, page_location: window.location.origin + url });
       }
     };
     router.events.on('routeChangeComplete', onRouteChange);
@@ -43,8 +44,8 @@ export default function App({ Component, pageProps }) {
 
   // The private delivery workspace (Samuel only) must never load analytics or show the
   // consent banner: its URLs identify candidates and nothing there belongs in GA.
-  // The client intake page carries the buyer's Stripe session id and personal details, so it is private too.
-  if (router.pathname.startsWith('/delivery') || router.pathname === '/intake') {
+  // The client intake and revision pages carry the client's private code in their address, so they are private too.
+  if (isPrivatePage(router.pathname)) {
     return (
       <>
         <Head>
@@ -77,7 +78,8 @@ export default function App({ Component, pageProps }) {
             wait_for_update: 500
           });
           gtag('js', new Date());
-          gtag('config', '${GA_ID}');
+          // The confirmation page arrives with the order code in its address: report the page without it.
+          gtag('config', '${GA_ID}', location.pathname === '/success' ? { page_location: location.origin + '/success' } : {});
         `}
       </Script>
       <Script

@@ -32,31 +32,44 @@ export default function Privacy() {
 
         <h2>2. What we collect and why</h2>
         <ul>
-          <li><strong>Order details</strong> — your name, email address, phone (optional), target role, location preference and career notes you provide: used to prepare and deliver your documents. Legal basis: performance of a contract.</li>
-          <li><strong>Your CV content</strong> — the text of the CV you upload and any job description you paste: used solely to produce your tailored documents. Legal basis: performance of a contract.</li>
-          <li><strong>Career positioning check</strong> — your answers, first name, email address, optional LinkedIn URL and, if you choose to upload it, your CV file: used to give you your diagnosis, email you a copy, and — if you go on to work with us — to prepare your service without asking you for your CV again. A copy of your CV file is sent privately by email to Samuel Adu; it is never published and never given a public link. Legal basis: steps taken at your request before entering into a contract.</li>
-          <li><strong>Email address (checklist)</strong> — if you request our free checklist: used to send it and occasional career insights. Legal basis: consent; unsubscribe any time by replying "unsubscribe".</li>
-          <li><strong>Payment data</strong> — handled entirely by Stripe; we never see or store your card details.</li>
+          <li><strong>Payment and order details</strong> — PayPal takes your payment and tells us your name, email address, what you bought, the amount and whether it was paid. We never see or store your card or bank details. Legal basis: performance of a contract, and our legal obligation to keep tax records.</li>
+          <li><strong>Your details and CV</strong> — after you order, you give us your name, email address, the job and location you want, your goals, any job advert you paste, anything else you choose to tell us, your CV file, and your answers to our follow-up questions. We use these only to prepare, check, deliver and revise your documents, and to email you about your order, including a reminder if we are waiting for something from you. Legal basis: performance of a contract.</li>
+          <li><strong>What we prepare for you</strong> — our notes on your experience, the drafts and final documents, and any changes you ask for. Legal basis: performance of a contract.</li>
+          <li><strong>Career positioning check</strong> — your answers, first name, email address, optional LinkedIn URL and, if you choose to upload it, your CV file: used to give you your diagnosis, email you a copy, follow up, and, if you go on to work with us, to prepare your service without asking you for your CV again. These are sent privately by email to Samuel Adu; your CV is never published and never given a public link. Legal basis: steps taken at your request before entering into a contract.</li>
+          <li><strong>Email address (free guide)</strong> — if you request our free guide: used to send it and occasional career insights. Legal basis: consent; unsubscribe any time by replying "unsubscribe".</li>
+          <li><strong>Website use</strong> — see section 6.</li>
         </ul>
+        <p>Please leave out anything we do not need, such as health information, identity numbers or a date of birth.</p>
+        <p><strong>How we use AI.</strong> We use AI software (Claude, made by Anthropic) to read your CV and answers, suggest questions, compare your experience with job adverts and draft your documents. Samuel Adu reviews and approves every document before it is sent to you. We do not make automated decisions that have legal or similarly significant effects on you.</p>
 
-        <h2>3. Who processes your data on our behalf</h2>
+        <h2>3. Who receives your data</h2>
+        <p>These companies process data for us:</p>
         <ul>
-          <li><strong>Stripe</strong> (payments) — receives your payment details and order information, including the career brief and CV text needed to fulfil your order. See Stripe's privacy policy.</li>
-          <li><strong>Anthropic</strong> (document generation) — receives your CV text and brief to generate your tailored documents. Data submitted via this service is not used to train models.</li>
-          <li><strong>Vercel</strong> (website hosting) and <strong>Namecheap Private Email</strong> (email delivery, and storage of career positioning check submissions, including any CV file you upload).</li>
-          <li><strong>Google</strong> (Analytics) and <strong>Meta Platforms Ireland</strong> (advertising measurement) — see section 6. Meta is also responsible, jointly with us, for the data its pixel collects, and uses it under its own <a href="https://www.facebook.com/privacy/policy/">privacy policy</a>.</li>
+          <li><strong>Supabase</strong> (database and private file storage, hosted in Ireland) — stores your order, your details and answers, your original CV file, our notes and your documents. Files are kept in private storage with no public link.</li>
+          <li><strong>Anthropic</strong> (AI) — receives your CV text, details, answers and job adverts to help prepare your documents. Under its commercial terms, this data is not used to train its models.</li>
+          <li><strong>Vercel</strong> (website hosting) — handles everything you send through the website.</li>
+          <li><strong>Namecheap Private Email</strong> and <strong>Google</strong> (Gmail) — send and store our emails with you, including career positioning check submissions, attached CVs and delivered documents.</li>
+          <li><strong>Google</strong> (Analytics) — see section 6.</li>
         </ul>
-        <p>Some providers process data outside the EEA under EU-approved safeguards (Standard Contractual Clauses / adequacy decisions).</p>
+        <p>These companies decide for themselves how they use the data they receive, under their own privacy policies:</p>
+        <ul>
+          <li><strong>PayPal</strong> (payments) — receives your payment details, what you are buying and, if you came from our career positioning check, your email address. We do not send PayPal your CV or your answers. See the <a href="https://www.paypal.com/ie/legalhub/paypal/privacy-full">PayPal privacy statement</a>.</li>
+          <li><strong>Meta Platforms Ireland</strong> (advertising measurement) — only if you accept marketing cookies; see section 6. We and Meta are jointly responsible for collecting this data. See Meta's <a href="https://www.facebook.com/privacy/policy/">privacy policy</a>.</li>
+        </ul>
+        <p>Before we introduced PayPal in October 2026, payments were handled by <strong>Stripe</strong>, which may still hold records of those orders.</p>
+        <p>To research what employers ask for, we search the job site <strong>Reed.co.uk</strong> using only a job title and location, never your name, contact details or CV. If you book a call through <strong>Calendly</strong>, it collects your booking details under its own policy. We do not sell your data, and we do not send your CV or details to employers or recruiters.</p>
+        <p>Some of these companies, including Anthropic, Vercel and Google, may process data outside the EEA, for example in the United States. Where they do, it is protected by EU-approved safeguards (Standard Contractual Clauses or an adequacy decision).</p>
 
-        <h2>4. Retention</h2>
-        <p>Order emails and delivered documents are retained for support and revision purposes for up to 24 months, after which they are deleted. Payment records are retained as required by tax law. Answers and CV files submitted through the career positioning check are kept for up to 12 months if you do not go on to become a client, then deleted; if you do, the order retention above applies. You can request earlier deletion at any time.</p>
+        <h2>4. How long we keep it</h2>
+        <p>If you are a client, we keep your details, CV, answers, documents and order emails for up to 24 months after your order, for support and revisions, and then delete them. We keep payment records for as long as tax law requires. If you use the career positioning check and do not become a client, we keep your answers and CV for up to 12 months and then delete them. If you requested the free guide, we keep your email address until you unsubscribe. You can ask us to delete your data sooner at any time.</p>
 
         <h2>5. Your rights (GDPR)</h2>
         <p>You have the right to access, rectify, erase, restrict or object to processing of your personal data, the right to data portability, and the right to withdraw consent. To exercise any right, email <a href="mailto:info@asovix.com">info@asovix.com</a>. You may also lodge a complaint with the Irish Data Protection Commission (dataprotection.ie).</p>
 
         <h2>6. Cookies</h2>
-        <p>We use Google Analytics 4 to understand how visitors find and use asovix.com (pages visited, traffic source, approximate location, device type). Analytics cookies are set only if you accept them via the consent banner shown on your first visit; if you decline, no analytics cookies are placed. We do not send names, email addresses or phone numbers to Google Analytics. Strictly necessary technical storage may also be used by our hosting and payment providers to deliver the service.</p>
+        <p>We use Google Analytics 4 to understand how visitors find and use asovix.com: pages visited, buttons used, progress through the career positioning check and the type of result it gave, orders, traffic source, approximate location and device type. Analytics cookies are set only if you accept them. If you have not accepted, or you decline, Google still receives basic signals without cookies, such as a page having been viewed. We do not send Google Analytics your name, email address, phone number, CV or individual answers, and it does not run on our private client pages.</p>
         <p>If you accept marketing cookies, and only then, we also use the Meta Pixel to measure and improve our Facebook and Instagram ads. It places cookies (_fbp and, if you came from an ad, _fbc) and tells Meta which of our public pages you viewed, whether you sent an enquiry or started checkout, and the service and amount if you buy, together with technical details such as your IP address and browser. We never send Meta your name, email address, CV, documents or answers, and the pixel does not run on our private client pages. Legal basis: consent.</p>
+        <p>We also store your cookie choice, and, if you buy, a note in your browser that stops the same order being counted twice. Our pages load their fonts from Google, which receives your IP address when they do. Hosting and payment providers may also use storage that is strictly necessary to provide the service.</p>
         <p>We ask again after about six months. You can change or withdraw your choice at any time: <CookieSettingsLink style={{ padding: 0 }} /></p>
 
         <h2>7. Changes</h2>

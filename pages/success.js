@@ -64,7 +64,8 @@ export default function Success() {
           // GA4 purchase: only on first fulfilment (not repeat visits), with
           // server-verified, non-PII order data. GA4 also dedupes on transaction_id.
           if (json.status !== 'already' && json.order) {
-            trackPurchase({ transaction_id: sessionId, ...json.order });
+            // The id is a hash: the real order reference opens the client's intake page.
+            trackPurchase({ transaction_id: json.order.event_id, ...json.order });
           }
         } else {
           setState('failed');

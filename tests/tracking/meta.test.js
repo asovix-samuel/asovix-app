@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { parseConsent } from '../../lib/consent.js';
 import { addressIsSafe, buildMetaEvent, eventAllowedOn } from '../../lib/metaEvents.js';
 import { purchaseEventId, purchaseFacts } from '../../lib/purchaseFacts.js';
+import { isPrivatePage } from '../../lib/privatePages.js';
 import { toSession } from '../../lib/paypal.js';
 
 const DAY = 24 * 60 * 60 * 1000;
@@ -67,4 +68,9 @@ test('PayPal: capture time is carried through, and a missing one is null', () =>
   const order = (capture) => ({ id: 'A', status: 'COMPLETED', purchase_units: [{ payments: { captures: [capture] } }] });
   assert.equal(toSession(order({ create_time: '2026-12-28T10:00:00Z' })).created, Date.parse('2026-12-28T10:00:00Z') / 1000);
   assert.equal(toSession(order({})).created, null);
+});
+
+test('private pages: delivery, intake and revision never load analytics or the banner', () => {
+  for (const p of ['/delivery', '/delivery/[[...slug]]', '/intake', '/revise']) assert.equal(isPrivatePage(p), true, p);
+  for (const p of ['/', '/graduates', '/success', '/revised-cvs']) assert.equal(isPrivatePage(p), false, p);
 });
