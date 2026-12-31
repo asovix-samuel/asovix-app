@@ -142,5 +142,5 @@ test('the daily website run sends follow-ups, and only with the secret', async (
   const ok = await call('Bearer s3cret');
   assert.equal(ok.statusCode, 200);
   assert.equal(ok.body.followups.sent, 1);
-  assert.match((await composeFollowup(db, 'ann')).text, /WhatsApp voice note/);
+  assert.match((await composeFollowup(db, 'ann')).text, /https:\/\/wa\.me\/353834284320/);
 });
