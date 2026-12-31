@@ -9,10 +9,11 @@ import {
 
 let db, outbox, fail;
 beforeEach(async () => {
+  process.env.FOLLOWUP_SMTP_PASS = 'test';
   db = (await harness()).db; outbox = []; fail = null;
   setFollowupMailerForTests(async (m) => { if (fail) { const e = fail(m); if (e) throw e; } outbox.push(m); return { messageId: 'm1' }; });
 });
-afterEach(() => { setFollowupMailerForTests(null); delete process.env.CRON_SECRET; });
+afterEach(() => { setFollowupMailerForTests(null); delete process.env.CRON_SECRET; delete process.env.FOLLOWUP_SMTP_PASS; });
 
 const D = '2027-01-08';
 async function add(id, over = {}) {
@@ -97,6 +98,17 @@ test('if the database drops right after an email goes out, it is not sent again'
   await runFollowups(flaky, { today: D });
   await runFollowups(db, { today: '2027-01-09' });
   assert.equal(outbox.length, 1);
+});
+
+test('without the sender password, client emails wait and the summary says so; they go once it is set', async () => {
+  await add('ann');
+  delete process.env.FOLLOWUP_SMTP_PASS;
+  await scheduleSummary(db, D);
+  const r = await runFollowups(db, { today: D });
+  assert.ok(r.held && r.sent === 0 && r.summary);
+  assert.match(outbox[0].text, /Client emails are on hold/);
+  process.env.FOLLOWUP_SMTP_PASS = 'test';
+  assert.equal((await runFollowups(db, { today: '2027-01-09' })).sent, 1);
 });
 
 test('updates add up, the same reply is not counted twice, and the summary shows what needs Samuel', async () => {
