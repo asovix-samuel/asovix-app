@@ -100,15 +100,16 @@ test('if the database drops right after an email goes out, it is not sent again'
   assert.equal(outbox.length, 1);
 });
 
-test('without the sender password, client emails wait and the summary says so; they go once it is set', async () => {
-  await add('ann');
+test('without the sender password, or if it is refused, check-ins go from the usual address and replies still reach Samuel', async () => {
+  await add('ann'); await add('bob', { next_due_on: '2027-01-09' });
   delete process.env.FOLLOWUP_SMTP_PASS;
-  await scheduleSummary(db, D);
-  const r = await runFollowups(db, { today: D });
-  assert.ok(r.held && r.sent === 0 && r.summary);
-  assert.match(outbox[0].text, /Client emails are on hold/);
-  process.env.FOLLOWUP_SMTP_PASS = 'test';
+  assert.equal((await runFollowups(db, { today: D })).sent, 1);
+  process.env.FOLLOWUP_SMTP_PASS = 'wrong';
+  fail = (m) => (m.from ? Object.assign(new Error('bad login'), { code: 'EAUTH', responseCode: 535 }) : null);
   assert.equal((await runFollowups(db, { today: '2027-01-09' })).sent, 1);
+  await runFollowups(db, { today: '2027-01-09' });
+  assert.equal(outbox.length, 2);
+  for (const m of outbox) { assert.equal(m.from, undefined); assert.equal(m.replyTo, 'samuel@asovix.com'); }
 });
 
 test('updates add up, the same reply is not counted twice, and the summary shows what needs Samuel', async () => {
