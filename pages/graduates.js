@@ -60,7 +60,7 @@ export default function Graduates() {
     <>
       <Seo
         title="You are more than your CV | Asovix for graduates and international students"
-        description="We find the genuine strengths your experience supports and turn them into a CV written for one specific job. €49, one payment, Word and PDF by email."
+        description="We find the genuine strengths your experience supports and turn them into a CV written for one specific job. €65, one payment, Word and PDF by email."
         path="/graduates"
       />
       <div className="page">
@@ -73,7 +73,7 @@ export default function Graduates() {
           <h1>You are more than your CV.</h1>
           <p className="lead">We help employers see it. We look for the genuine strengths your experience already shows, connect them to what the job asks for, and turn them into a CV written for that one role.</p>
           <button className="cta" onClick={() => buy('grad_cv')} disabled={!!buying}>
-            {buying === 'grad_cv' ? 'Opening checkout…' : 'Get my CV positioned: €49'}
+            {buying === 'grad_cv' ? 'Opening checkout…' : 'Get my CV positioned: €65'}
           </button>
           <div className="small">One payment. No subscription. Word and PDF by email.</div>
         </section>
@@ -107,7 +107,7 @@ export default function Graduates() {
           <div className="two">
             <div className="card price">
               <div className="pname">Graduate CV Positioning</div>
-              <div className="pp">€49 <span>once</span></div>
+              <div className="pp">€65 <span>once</span></div>
               <ul>
                 <li>One CV for one target job</li>
                 <li>Built from your real evidence</li>
@@ -115,7 +115,7 @@ export default function Graduates() {
                 <li>Word and PDF by email</li>
                 <li>One free revision within 7 days</li>
               </ul>
-              <button className="cta" onClick={() => buy('grad_cv')} disabled={!!buying}>{buying === 'grad_cv' ? 'Opening checkout…' : 'Get the CV: €49'}</button>
+              <button className="cta" onClick={() => buy('grad_cv')} disabled={!!buying}>{buying === 'grad_cv' ? 'Opening checkout…' : 'Get the CV: €65'}</button>
             </div>
             <div className="card price hot">
               <div className="badge">FULL APPLICATION</div>
@@ -151,7 +151,7 @@ export default function Graduates() {
 
         <section className="sec final">
           <h2>You are more than your CV. Let employers see it.</h2>
-          <button className="cta" onClick={() => buy('grad_cv')} disabled={!!buying}>Get my CV positioned: €49</button>
+          <button className="cta" onClick={() => buy('grad_cv')} disabled={!!buying}>Get my CV positioned: €65</button>
           <div className="small">Questions? <a href="mailto:info@asovix.com">info@asovix.com</a></div>
         </section>
 

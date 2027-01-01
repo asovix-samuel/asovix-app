@@ -25,7 +25,7 @@ export default function Privacy() {
       <div className="lw">
         <Link href="/" className="back">← Back to Asovix</Link>
         <h1>Privacy Policy</h1>
-        <div className="upd">Last updated: December 2026</div>
+        <div className="upd">Last updated: January 2027</div>
 
         <h2>1. Who we are</h2>
         <p>Asovix ("we", "us") is a career positioning service operated by Samuel Adu, based in Cork, Ireland. We are the data controller for personal data processed through asovix.com. Contact: <a href="mailto:info@asovix.com">info@asovix.com</a>.</p>
@@ -36,6 +36,7 @@ export default function Privacy() {
           <li><strong>Your details and CV</strong> — after you order, you give us your name, email address, the job and location you want, your goals, any job advert you paste, anything else you choose to tell us, your CV file, and your answers to our follow-up questions. We use these only to prepare, check, deliver and revise your documents, and to email you about your order, including a reminder if we are waiting for something from you. Legal basis: performance of a contract.</li>
           <li><strong>What we prepare for you</strong> — our notes on your experience, the drafts and final documents, and any changes you ask for. Legal basis: performance of a contract.</li>
           <li><strong>Career positioning check</strong> — your answers, first name, email address, optional LinkedIn URL and, if you choose to upload it, your CV file: used to give you your diagnosis, email you a copy, follow up, and, if you go on to work with us, to prepare your service without asking you for your CV again. These are sent privately by email to Samuel Adu; your CV is never published and never given a public link. Legal basis: steps taken at your request before entering into a contract.</li>
+          <li><strong>Enquiries from our Facebook and Instagram ads</strong> — if you fill in our form on Facebook or Instagram: your name, email address, phone number, the career area you are interested in, how many interviews you have had recently and your biggest job search challenge. We use these to contact you by email, phone or WhatsApp about your enquiry and to suggest a suitable service. Legal basis: steps taken at your request before entering into a contract.</li>
           <li><strong>Email address (free guide)</strong> — if you request our free guide: used to send it and occasional career insights. Legal basis: consent; unsubscribe any time by replying "unsubscribe".</li>
           <li><strong>Website use</strong> — see section 6.</li>
         </ul>
@@ -50,18 +51,20 @@ export default function Privacy() {
           <li><strong>Vercel</strong> (website hosting) — handles everything you send through the website.</li>
           <li><strong>Namecheap Private Email</strong> and <strong>Google</strong> (Gmail) — send and store our emails with you, including career positioning check submissions, attached CVs and delivered documents.</li>
           <li><strong>Google</strong> (Analytics) — see section 6.</li>
+          <li><strong>Google</strong> (Sheets) — stores our list of enquiries from Facebook and Instagram ads and what happened with each one.</li>
         </ul>
         <p>These companies decide for themselves how they use the data they receive, under their own privacy policies:</p>
         <ul>
           <li><strong>PayPal</strong> (payments) — receives your payment details, what you are buying and, if you came from our career positioning check, your email address. We do not send PayPal your CV or your answers. See the <a href="https://www.paypal.com/ie/legalhub/paypal/privacy-full">PayPal privacy statement</a>.</li>
           <li><strong>Meta Platforms Ireland</strong> (advertising measurement) — only if you accept marketing cookies; see section 6. We and Meta are jointly responsible for collecting this data. See Meta's <a href="https://www.facebook.com/privacy/policy/">privacy policy</a>.</li>
         </ul>
+        <p>If you fill in our form on Facebook or Instagram, Meta collects your answers and passes them to us, and also handles them under its own privacy policy.</p>
         <p>Before we introduced PayPal in October 2026, payments were handled by <strong>Stripe</strong>, which may still hold records of those orders.</p>
         <p>To research what employers ask for, we search the job site <strong>Reed.co.uk</strong> using only a job title and location, never your name, contact details or CV. If you book a call through <strong>Calendly</strong>, it collects your booking details under its own policy. We do not sell your data, and we do not send your CV or details to employers or recruiters.</p>
         <p>Some of these companies, including Anthropic, Vercel and Google, may process data outside the EEA, for example in the United States. Where they do, it is protected by EU-approved safeguards (Standard Contractual Clauses or an adequacy decision).</p>
 
         <h2>4. How long we keep it</h2>
-        <p>If you are a client, we keep your details, CV, answers, documents and order emails for up to 24 months after your order, for support and revisions, and then delete them. We keep payment records for as long as tax law requires. If you use the career positioning check and do not become a client, we keep your answers and CV for up to 12 months and then delete them. If you requested the free guide, we keep your email address until you unsubscribe. You can ask us to delete your data sooner at any time.</p>
+        <p>If you are a client, we keep your details, CV, answers, documents and order emails for up to 24 months after your order, for support and revisions, and then delete them. We keep payment records for as long as tax law requires. If you use the career positioning check and do not become a client, we keep your answers and CV for up to 12 months and then delete them. If you enquire through our Facebook or Instagram form and do not become a client, we delete your enquiry within 12 months. If you requested the free guide, we keep your email address until you unsubscribe. You can ask us to delete your data sooner at any time.</p>
 
         <h2>5. Your rights (GDPR)</h2>
         <p>You have the right to access, rectify, erase, restrict or object to processing of your personal data, the right to data portability, and the right to withdraw consent. To exercise any right, email <a href="mailto:info@asovix.com">info@asovix.com</a>. You may also lodge a complaint with the Irish Data Protection Commission (dataprotection.ie).</p>
