@@ -144,3 +144,10 @@ test('the daily website run sends follow-ups, and only with the secret', async (
   assert.equal(ok.body.followups.sent, 1);
   assert.match((await composeFollowup(db, 'ann')).text, /https:\/\/wa\.me\/353834284320/);
 });
+
+test('a finished client (no next date, switched off) is not chased in the summary', async () => {
+  await saveClient(db, 'ann', { name: 'Ann Test', email: 'ann@example.com', next_due_on: D });
+  assert.match((await composeSummary(db, D)).text, /still needs confirming/);
+  await saveClient(db, 'ann', { next_due_on: null });
+  assert.doesNotMatch((await composeSummary(db, D)).text, /still needs confirming/);
+});
