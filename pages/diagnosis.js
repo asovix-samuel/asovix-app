@@ -8,6 +8,7 @@ import {
   trackDiagnosisStarted, trackDiagnosisStep, trackDiagnosisCompleted,
   trackDiagnosisResultViewed, trackServiceRecommended, trackCvUploaded, trackCtaClicked,
 } from '../lib/analytics';
+import { metaInitiateCheckout, metaLead } from '../lib/metaPixel';
 
 const TOTAL = QUESTIONS.length;
 
@@ -149,6 +150,7 @@ export default function Diagnosis() {
       trackDiagnosisResultViewed(dx.topSignal);
       trackServiceRecommended(dx.recommended, dx.offer.price, dx.next && dx.next.tier);
       track('generate_lead', { lead_type: 'diagnosis', method: 'diagnosis_flow' });
+      metaLead('career_diagnosis');
       setResult(dx);
     } catch {
       setError('Something went wrong. Please try again.');
@@ -171,6 +173,7 @@ export default function Diagnosis() {
       const j = await r.json();
       if (j.url) {
         trackBeginCheckout(productId, name, price);
+        await metaInitiateCheckout(productId, price);
         window.location.href = j.url;
       } else setBuying('');
     } catch { setBuying(''); }
@@ -504,7 +507,7 @@ export default function Diagnosis() {
 
               <div className="rstepslab">{nextStep && nextStep.tier === 'high' ? 'If you go ahead' : 'How it works'}</div>
               <ol className="rsteps">
-                <li>You pay once, securely, through Stripe.</li>
+                <li>You pay once, securely, through PayPal.</li>
                 <li>{cvOnFile ? 'We already have your CV — nothing to send again.' : 'You reply to the confirmation email with your CV and target role.'}</li>
                 <li>{afterPay}</li>
               </ol>

@@ -19,7 +19,13 @@ const nextConfig = {
     serverComponentsExternalPackages: ['pdf-parse', 'mammoth', 'docx'],
   },
   async headers() {
-    return [{ source: '/(.*)', headers: securityHeaders }];
+    return [
+      { source: '/(.*)', headers: securityHeaders },
+      // These addresses can hold an order reference: never pass it on, even to our own pages.
+      ...['/success', '/intake', '/revise'].map((source) => ({
+        source, headers: [{ key: 'Referrer-Policy', value: 'strict-origin' }],
+      })),
+    ];
   },
 };
 

@@ -1,85 +1,18 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { useRouter } from 'next/router';
 import Script from 'next/script';
 import Head from 'next/head';
+import CookieConsent, { CookieSettingsLink } from '../components/CookieConsent';
 import { GA_ID } from '../lib/analytics';
+import { isPrivatePage } from '../lib/privatePages';
+import { metaPageLeft, metaPageView, watchMarketingConsent } from '../lib/metaPixel';
 
 // ── GA4 + Google Consent Mode v2 ──
-// Consent defaults to DENIED for EEA compliance. The small banner below lets
-// visitors accept or decline analytics cookies; the choice is remembered in
-// localStorage. When consent is granted, GA4 sets its cookies and full
+// Consent defaults to DENIED for EEA compliance. The banner (components/CookieConsent)
+// asks about analytics and marketing separately; the choice is kept by lib/consent.
+// When analytics is granted, GA4 sets its cookies and full
 // measurement (including UTM/campaign attribution) works normally.
 // When denied, gtag only sends cookieless pings and sets no cookies.
-
-const CONSENT_KEY = 'asovix_consent_v1';
-
-function ConsentBanner() {
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    let choice = null;
-    try { choice = window.localStorage.getItem(CONSENT_KEY); } catch (e) {}
-    if (choice === 'granted') {
-      applyConsent(true);
-    } else if (choice !== 'denied') {
-      setVisible(true);
-    }
-  }, []);
-
-  function applyConsent(granted) {
-    if (typeof window.gtag === 'function') {
-      window.gtag('consent', 'update', {
-        analytics_storage: granted ? 'granted' : 'denied',
-      });
-    }
-  }
-
-  function choose(granted) {
-    try { window.localStorage.setItem(CONSENT_KEY, granted ? 'granted' : 'denied'); } catch (e) {}
-    applyConsent(granted);
-    setVisible(false);
-  }
-
-  if (!visible) return null;
-
-  return (
-    <div style={{
-      position: 'fixed', bottom: 16, left: 16, right: 16, zIndex: 9999,
-      maxWidth: 420, margin: '0 auto',
-      background: 'rgba(10,17,32,0.97)', border: '1px solid rgba(77,141,255,0.3)',
-      borderRadius: 14, padding: '16px 18px', boxShadow: '0 8px 32px rgba(0,0,0,0.5)',
-      fontFamily: "'DM Sans', sans-serif",
-    }}>
-      <div style={{ fontSize: 13, color: '#C7D4E8', lineHeight: 1.6, marginBottom: 12 }}>
-        We use Google Analytics to understand how visitors find and use Asovix.
-        No personal details are sent — see our{' '}
-        <a href="/privacy" style={{ color: '#7FA8F5' }}>privacy policy</a>.
-      </div>
-      <div style={{ display: 'flex', gap: 8 }}>
-        <button
-          onClick={() => choose(true)}
-          style={{
-            flex: 1, padding: '10px 14px', borderRadius: 10, border: 'none', cursor: 'pointer',
-            background: 'linear-gradient(180deg, #3B7DF0, #2557C7)', color: '#fff',
-            fontSize: 13, fontWeight: 600, fontFamily: "'DM Sans', sans-serif",
-          }}
-        >
-          Accept analytics
-        </button>
-        <button
-          onClick={() => choose(false)}
-          style={{
-            flex: 1, padding: '10px 14px', borderRadius: 10, cursor: 'pointer',
-            background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.16)',
-            color: '#9FB0C8', fontSize: 13, fontWeight: 500, fontFamily: "'DM Sans', sans-serif",
-          }}
-        >
-          Decline
-        </button>
-      </div>
-    </div>
-  );
-}
 
 export default function App({ Component, pageProps }) {
   const router = useRouter();
@@ -89,17 +22,30 @@ export default function App({ Component, pageProps }) {
   useEffect(() => {
     const onRouteChange = (url) => {
       if (typeof window.gtag === 'function') {
-        window.gtag('event', 'page_view', { page_path: url });
+        window.gtag('event', 'page_view', { page_path: url, page_location: window.location.origin + url });
       }
     };
     router.events.on('routeChangeComplete', onRouteChange);
     return () => router.events.off('routeChangeComplete', onRouteChange);
   }, [router.events]);
 
+  // Meta Pixel: lib/metaPixel decides whether anything is sent (consent, page, address).
+  useEffect(() => {
+    const stop = watchMarketingConsent();
+    metaPageView();
+    router.events.on('routeChangeStart', metaPageLeft);
+    router.events.on('routeChangeComplete', metaPageView);
+    return () => {
+      stop();
+      router.events.off('routeChangeStart', metaPageLeft);
+      router.events.off('routeChangeComplete', metaPageView);
+    };
+  }, [router.events]);
+
   // The private delivery workspace (Samuel only) must never load analytics or show the
   // consent banner: its URLs identify candidates and nothing there belongs in GA.
-  // The client intake page carries the buyer's Stripe session id and personal details, so it is private too.
-  if (router.pathname.startsWith('/delivery') || router.pathname === '/intake') {
+  // The client intake and revision pages carry the client's private code in their address, so they are private too.
+  if (isPrivatePage(router.pathname)) {
     return (
       <>
         <Head>
@@ -132,7 +78,8 @@ export default function App({ Component, pageProps }) {
             wait_for_update: 500
           });
           gtag('js', new Date());
-          gtag('config', '${GA_ID}');
+          // The confirmation page arrives with the order code in its address: report the page without it.
+          gtag('config', '${GA_ID}', location.pathname === '/success' ? { page_location: location.origin + '/success' } : {});
         `}
       </Script>
       <Script
@@ -141,7 +88,10 @@ export default function App({ Component, pageProps }) {
         strategy="afterInteractive"
       />
       <Component {...pageProps} />
-      <ConsentBanner />
+      <div style={{ textAlign: 'center', padding: '0 16px 16px', fontSize: 12, fontFamily: "'DM Sans', sans-serif" }}>
+        <CookieSettingsLink />
+      </div>
+      <CookieConsent />
     </>
   );
 }

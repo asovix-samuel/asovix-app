@@ -1,5 +1,7 @@
+import { useEffect } from 'react';
 import Link from 'next/link';
 import { trackCta } from '../lib/analytics';
+import { metaViewContent } from '../lib/metaPixel';
 import { Seo, breadcrumbLd } from '../lib/seo';
 
 const CAL = 'https://calendly.com/infoasovix/30min';
@@ -40,6 +42,8 @@ const DELIVERABLES = [
 ];
 
 export default function Organisations() {
+  useEffect(() => { metaViewContent('organisations'); }, []);
+
   return (
     <>
       <Seo
